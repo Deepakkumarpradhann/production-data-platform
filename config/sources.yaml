@@ -1,0 +1,69 @@
+
+source_system: olist
+
+source_type: csv
+
+base_path: data/source/olist/
+
+file_format: csv
+
+read_options:
+  header: true
+  encoding: UTF-8
+  delimiter: ","
+  multiLine: true
+  mode: FAILFAST
+
+batch:
+  frequency: daily
+  schedule: "0 2 * * *"
+  timezone: Asia/Kolkata
+  delivery_mode: simulated
+
+datasets:
+
+  customers:
+    file_name: olist_customers_dataset.csv
+    primary_keys:
+      - customer_id
+
+  orders:
+    file_name: olist_orders_dataset.csv
+    primary_keys:
+      - order_id
+    event_time_column: order_purchase_timestamp
+
+  order_items:
+    file_name: olist_order_items_dataset.csv
+    primary_keys:
+      - order_id
+      - order_item_id
+
+  payments:
+    file_name: olist_order_payments_dataset.csv
+    primary_keys:
+      - order_id
+      - payment_sequential
+
+  products:
+    file_name: olist_products_dataset.csv
+    primary_keys:
+      - product_id
+
+  sellers:
+    file_name: olist_sellers_dataset.csv
+    primary_keys:
+      - seller_id
+
+  reviews:
+    file_name: olist_order_reviews_dataset.csv
+    primary_keys: []
+
+  geolocation:
+    file_name: olist_geolocation_dataset.csv
+    primary_keys: []
+
+  category_translation:
+    file_name: product_category_name_translation.csv
+    primary_keys:
+      - product_category_name
