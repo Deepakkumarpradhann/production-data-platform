@@ -1,4 +1,53 @@
+# Virtual environment and secrets
 .venv/
+.env
+.env.*
+
+# Python generated files
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+
+# Testing artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data and runtime artifacts
+data/
+logs/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Temporary backup scripts
+scripts/run_bronze_v[0-9]*.py
+src/audit/pipeline_audit_v[0-9]*.py
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db# Python packaging artifacts
+*.egg-info/
+build/
+dist/
+
+# Test coverage
+.coverage
+htmlcov/
+
+# Temporary pipeline backups
+scripts/run_bronze_v[0-9]*.py
+src/audit/pipeline_audit_v[0-9]*.py
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db.venv/
 .env
 __pycache__/
 *.pyc
