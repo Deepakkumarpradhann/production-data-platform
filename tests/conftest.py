@@ -1,0 +1,18 @@
+
+import pytest
+
+from src.utils.spark_session import get_spark_session
+
+
+@pytest.fixture(scope="session")
+def spark():
+
+    session = get_spark_session(
+        app_name="DataPlatformTests",
+        master="local[2]",
+        driver_memory="2g"
+    )
+
+    yield session
+
+    session.stop()
