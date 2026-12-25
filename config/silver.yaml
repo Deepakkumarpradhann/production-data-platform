@@ -1,0 +1,183 @@
+pipeline_name: silver_transformation
+
+write_mode: overwrite
+
+processing_order:
+  - customers
+  - sellers
+  - category_translation
+  - products
+  - geolocation
+  - orders
+  - order_items
+  - payments
+  - reviews
+
+datasets:
+
+  customers:
+    required_columns:
+      - customer_id
+      - customer_unique_id
+
+    lowercase_columns:
+      - customer_city
+
+    uppercase_columns:
+      - customer_state
+
+    business_rules:
+      valid_customer_state: "length(customer_state) = 2"
+
+  sellers:
+    required_columns:
+      - seller_id
+
+    lowercase_columns:
+      - seller_city
+
+    uppercase_columns:
+      - seller_state
+
+    business_rules:
+      valid_seller_state: "length(seller_state) = 2"
+
+  category_translation:
+    required_columns:
+      - product_category_name
+      - product_category_name_english
+
+  products:
+    required_columns:
+      - product_id
+
+    business_rules:
+      valid_product_weight: >
+        product_weight_g IS NULL OR product_weight_g >= 0
+
+      valid_product_length: >
+        product_length_cm IS NULL OR product_length_cm >= 0
+
+      valid_product_height: >
+        product_height_cm IS NULL OR product_height_cm >= 0
+
+      valid_product_width: >
+        product_width_cm IS NULL OR product_width_cm >= 0
+
+  geolocation:
+    required_columns:
+      - geolocation_zip_code_prefix
+      - geolocation_lat
+      - geolocation_lng
+
+    lowercase_columns:
+      - geolocation_city
+
+    uppercase_columns:
+      - geolocation_state
+
+    business_rules:
+      valid_latitude: >
+        geolocation_lat BETWEEN -90 AND 90
+
+      valid_longitude: >
+        geolocation_lng BETWEEN -180 AND 180
+
+  orders:
+    required_columns:
+      - order_id
+      - customer_id
+      - order_status
+      - order_purchase_timestamp
+
+    lowercase_columns:
+      - order_status
+
+    business_rules:
+      valid_order_status: >
+        order_status IN (
+          'delivered',
+          'shipped',
+          'canceled',
+          'processing',
+          'invoiced',
+          'created',
+          'approved',
+          'unavailable'
+        )
+
+    foreign_keys:
+      - parent_dataset: customers
+        child_columns: [customer_id]
+        parent_columns: [customer_id]
+
+  order_items:
+    required_columns:
+      - order_id
+      - order_item_id
+      - product_id
+      - seller_id
+      - price
+      - freight_value
+
+    business_rules:
+      valid_item_id: "order_item_id > 0"
+      valid_price: "price > 0"
+      valid_freight: "freight_value >= 0"
+
+    foreign_keys:
+      - parent_dataset: orders
+        child_columns: [order_id]
+        parent_columns: [order_id]
+
+      - parent_dataset: products
+        child_columns: [product_id]
+        parent_columns: [product_id]
+
+      - parent_dataset: sellers
+        child_columns: [seller_id]
+        parent_columns: [seller_id]
+
+  payments:
+    required_columns:
+      - order_id
+      - payment_sequential
+      - payment_type
+      - payment_value
+
+    lowercase_columns:
+      - payment_type
+
+    business_rules:
+      valid_payment_value: "payment_value >= 0"
+
+      valid_payment_sequence: "payment_sequential > 0"
+
+      valid_payment_type: >
+        payment_type IN (
+          'credit_card',
+          'debit_card',
+          'boleto',
+          'voucher',
+          'not_defined'
+        )
+
+    foreign_keys:
+      - parent_dataset: orders
+        child_columns: [order_id]
+        parent_columns: [order_id]
+
+  reviews:
+    required_columns:
+      - review_id
+      - order_id
+      - review_score
+
+    business_rules:
+      valid_review_score: >
+        review_score BETWEEN 1 AND 5
+
+    foreign_keys:
+      - parent_dataset: orders
+        child_columns: [order_id]
+        parent_columns: [order_id]

@@ -1,47 +1,149 @@
-from pathlib import Path
-
-from src.storage.quarantine_writer import write_quarantine
+from src.silver.quarantine_writer import write_quarantine
 
 
-def test_quarantine_writer(spark, tmp_path):
+def test_quarantine_write(spark, tmp_path):
 
     df = spark.createDataFrame(
-        [
-            ("review1", "INVALID_SCORE"),
-            ("review2", "INVALID_DATE")
-        ],
-        ["review_id", "_corrupt_record"]
+        [(1, "Invalid record")],
+        ["id", "message"]
     )
 
-    output_path = write_quarantine(
-        df=df,
-        dataset_name="reviews",
-        batch_id="batch_001",
-        source_file="reviews.csv",
-        base_path=str(tmp_path)
+    metrics = write_quarantine(
+        quarantine={"missing_required": df},
+        dataset_name="customers",
+        base_path=str(tmp_path),
+        run_id="test_run_001"
     )
 
-    assert Path(output_path).exists()
+    output_path = (
+        tmp_path
+        / "customers"
+        / "run_id=test_run_001"
+        / "reason=missing_required"
+    )
 
-    result = spark.read.parquet(output_path)
+    assert output_path.exists()
+    assert metrics["missing_required"] == 1
 
-    assert result.count() == 2
+    result = spark.read.parquet(str(output_path))
 
-    expected_columns = [
-        "_dataset_name",
-        "_batch_id",
-        "_source_file",
-        "_error_reason",
-        "_ingestion_timestamp"
-    ]
+    assert result.count() == 1
 
-    for column in expected_columns:
-        assert column in result.columns
 
+def test_quarantine_metadata(spark, tmp_path):
+
+    df = spark.createDataFrame(
+        [(1,)],
+        ["id"]
+    )
+
+    write_quarantine(
+        quarantine={"business_rule_failures": df},
+        dataset_name="orders",
+        base_path=str(tmp_path),
+        run_id="test_run_002"
+    )
+
+    output_path = (
+        tmp_path
+        / "orders"
+        / "run_id=test_run_002"
+        / "reason=business_rule_failures"
+    )
+
+    result = spark.read.parquet(str(output_path))
     row = result.first()
 
-    assert row["_dataset_name"] == "reviews"
-    assert row["_batch_id"] == "batch_001"
-    assert row["_source_file"] == "reviews.csv"
-    assert row["_error_reason"] == "CSV_PARSE_ERROR"
-    assert row["_ingestion_timestamp"] is not None
+    assert row["_quarantine_reason"] == (
+        "business_rule_failures"
+    )
+
+    assert row["_quarantine_run_id"] == "test_run_002"
+    assert row["_quarantine_timestamp"] is not None
+
+
+def test_empty_quarantine(spark, tmp_path):
+
+    df = spark.createDataFrame(
+        [],
+        "id INT"
+    )
+
+    metrics = write_quarantine(
+        quarantine={"missing_required": df},
+        dataset_name="customers",
+        base_path=str(tmp_path),
+        run_id="test_run_003"
+    )
+
+    assert metrics["missing_required"] == 0
+    assert not (tmp_path / "customers").exists()
+
+
+def test_multiple_quarantine_reasons(spark, tmp_path):
+
+    missing_df = spark.createDataFrame(
+        [(1,), (2,)],
+        ["id"]
+    )
+
+    invalid_df = spark.createDataFrame(
+        [(3,)],
+        ["id"]
+    )
+
+    metrics = write_quarantine(
+        quarantine={
+            "missing_required": missing_df,
+            "business_rule_failures": invalid_df
+        },
+        dataset_name="orders",
+        base_path=str(tmp_path),
+        run_id="test_run_004"
+    )
+
+    assert metrics["missing_required"] == 2
+    assert metrics["business_rule_failures"] == 1
+
+    base = (
+        tmp_path
+        / "orders"
+        / "run_id=test_run_004"
+    )
+
+    assert (base / "reason=missing_required").exists()
+    assert (base / "reason=business_rule_failures").exists()
+
+
+def test_quarantine_overwrite(spark, tmp_path):
+
+    first_df = spark.createDataFrame(
+        [(1,), (2,)],
+        ["id"]
+    )
+
+    second_df = spark.createDataFrame(
+        [(3,)],
+        ["id"]
+    )
+
+    for df in [first_df, second_df]:
+
+        write_quarantine(
+            quarantine={"missing_required": df},
+            dataset_name="customers",
+            base_path=str(tmp_path),
+            run_id="same_run"
+        )
+
+    output_path = (
+        tmp_path
+        / "customers"
+        / "run_id=same_run"
+        / "reason=missing_required"
+    )
+
+    result = spark.read.parquet(str(output_path))
+
+    assert result.count() == 1
+    assert result.first()["id"] == 3
