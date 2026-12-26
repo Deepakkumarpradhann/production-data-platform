@@ -1,0 +1,13 @@
+environment: dev
+
+spark:
+  app_name: silver-transformation
+  master: "local[2]"
+  driver_memory: "2g"
+
+paths:
+  bronze: data/bronze
+  silver: data/silver
+  quarantine: data/quarantine/silver
+  audit: data/audit
+  manifest: data/metadata/ingestion_manifest.json
