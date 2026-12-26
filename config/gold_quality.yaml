@@ -1,0 +1,200 @@
+gold_quality:
+
+  fail_on_error: true
+
+  primary_keys:
+
+    dim_customers:
+      - customer_key
+
+    dim_products:
+      - product_key
+
+    dim_sellers:
+      - seller_key
+
+    dim_date:
+      - date_key
+
+    fact_orders:
+      - order_id
+
+    fact_order_items:
+      - order_id
+      - order_item_id
+
+    fact_payments:
+      - order_id
+      - payment_sequential
+
+    daily_sales:
+      - date_key
+
+    monthly_sales:
+      - year_month
+
+    category_performance:
+      - product_category_name_english
+
+    seller_performance:
+      - seller_key
+
+  foreign_keys:
+
+    - child: fact_orders
+      parent: dim_customers
+      foreign_key: customer_key
+      parent_key: customer_key
+
+    - child: fact_orders
+      parent: dim_date
+      foreign_key: date_key
+      parent_key: date_key
+
+    - child: fact_order_items
+      parent: dim_customers
+      foreign_key: customer_key
+      parent_key: customer_key
+
+    - child: fact_order_items
+      parent: dim_products
+      foreign_key: product_key
+      parent_key: product_key
+
+    - child: fact_order_items
+      parent: dim_sellers
+      foreign_key: seller_key
+      parent_key: seller_key
+
+    - child: fact_order_items
+      parent: dim_date
+      foreign_key: date_key
+      parent_key: date_key
+
+    - child: fact_order_items
+      parent: fact_orders
+      foreign_key: order_id
+      parent_key: order_id
+
+    - child: fact_payments
+      parent: dim_customers
+      foreign_key: customer_key
+      parent_key: customer_key
+
+    - child: fact_payments
+      parent: dim_date
+      foreign_key: date_key
+      parent_key: date_key
+
+    - child: fact_payments
+      parent: fact_orders
+      foreign_key: order_id
+      parent_key: order_id
+
+    - child: daily_sales
+      parent: dim_date
+      foreign_key: date_key
+      parent_key: date_key
+
+    - child: seller_performance
+      parent: dim_sellers
+      foreign_key: seller_key
+      parent_key: seller_key
+
+  business_rules:
+
+    dim_customers:
+      valid_customer_id: "customer_id IS NOT NULL"
+      valid_unique_id: "customer_unique_id IS NOT NULL"
+
+    dim_products:
+      valid_product_id: "product_id IS NOT NULL"
+      valid_category: "product_category_name_english IS NOT NULL"
+
+    dim_sellers:
+      valid_seller_id: "seller_id IS NOT NULL"
+
+    dim_date:
+      valid_month: "month BETWEEN 1 AND 12"
+      valid_quarter: "quarter BETWEEN 1 AND 4"
+      valid_day: "day_of_month BETWEEN 1 AND 31"
+
+    fact_orders:
+      valid_status: "order_status IS NOT NULL"
+      valid_purchase_date: "order_purchase_timestamp IS NOT NULL"
+      valid_delivery_days: "delivery_days IS NULL OR delivery_days >= 0"
+
+    fact_order_items:
+      valid_price: "price >= 0"
+      valid_freight: "freight_value >= 0"
+      valid_total: "total_item_amount = price + freight_value"
+      valid_item_id: "order_item_id >= 1"
+
+    fact_payments:
+      valid_payment: "payment_value >= 0"
+      valid_installments: "payment_installments >= 0"
+      valid_sequence: "payment_sequential >= 1"
+
+    daily_sales:
+      valid_orders: "total_orders > 0"
+      valid_items: "total_items_sold >= total_orders"
+      valid_sales: "total_sales_amount >= 0"
+      valid_total: "total_sales_amount = gross_merchandise_value + total_freight"
+
+    monthly_sales:
+      valid_orders: "total_orders > 0"
+      valid_items: "total_items_sold >= total_orders"
+      valid_sales: "total_sales_amount >= 0"
+      valid_total: "total_sales_amount = gross_merchandise_value + total_freight"
+
+    category_performance:
+      valid_sales: "total_sales_amount >= 0"
+      valid_items: "total_items_sold > 0"
+      valid_contribution: "sales_contribution_pct BETWEEN 0 AND 100"
+
+    seller_performance:
+      valid_sales: "total_sales_amount >= 0"
+      valid_items: "total_items_sold > 0"
+      valid_rank: "seller_rank >= 1"
+      valid_contribution: "sales_contribution_pct BETWEEN 0 AND 100"
+
+  reconciliation:
+
+    tolerance: "0.00"
+
+    checks:
+
+      - source: silver_payments
+        target: fact_payments
+        source_column: payment_value
+        target_column: payment_value
+
+      - source: silver_order_items
+        target: fact_order_items
+        source_column: price
+        target_column: price
+
+      - source: silver_order_items
+        target: fact_order_items
+        source_column: freight_value
+        target_column: freight_value
+
+      - source: delivered_fact_items
+        target: daily_sales
+        source_column: total_item_amount
+        target_column: total_sales_amount
+
+      - source: delivered_fact_items
+        target: monthly_sales
+        source_column: total_item_amount
+        target_column: total_sales_amount
+
+      - source: delivered_fact_items
+        target: category_performance
+        source_column: total_item_amount
+        target_column: total_sales_amount
+
+      - source: delivered_fact_items
+        target: seller_performance
+        source_column: total_item_amount
+        target_column: total_sales_amount

@@ -55,3 +55,4 @@ __pycache__/
 data/
 logs/
 spark-warehouse/
+.venv-airflow/
