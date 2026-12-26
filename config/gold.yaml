@@ -1,0 +1,73 @@
+gold:
+  source_path: data/silver
+  target_path: data/gold
+  audit_path: data/audit
+  quarantine_path: data/quarantine/gold
+
+  file_format: parquet
+  write_mode: overwrite
+
+  dimensions:
+    dim_customers:
+      source: customers
+      primary_keys:
+        - customer_key
+      business_keys:
+        - customer_id
+
+    dim_products:
+      source: products
+      primary_keys:
+        - product_key
+      business_keys:
+        - product_id
+
+    dim_sellers:
+      source: sellers
+      primary_keys:
+        - seller_key
+      business_keys:
+        - seller_id
+
+    dim_date:
+      source: orders
+      primary_keys:
+        - date_key
+
+  facts:
+    fact_order_items:
+      source: order_items
+      primary_keys:
+        - order_id
+        - order_item_id
+
+    fact_orders:
+      source: orders
+      primary_keys:
+        - order_id
+
+    fact_payments:
+      source: payments
+      primary_keys:
+        - order_id
+        - payment_sequential
+
+  aggregations:
+    daily_sales:
+      enabled: true
+
+    monthly_sales:
+      enabled: true
+
+    category_performance:
+      enabled: true
+
+    seller_performance:
+      enabled: true
+
+  data_quality:
+    check_null_keys: true
+    check_duplicate_keys: true
+    check_referential_integrity: true
+    check_reconciliation: true
+    fail_on_error: true
