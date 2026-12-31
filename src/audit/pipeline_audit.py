@@ -1,11 +1,10 @@
 import json
-from uuid import uuid4
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from time import perf_counter
+from uuid import uuid4
 
 from src.utils.logger import get_logger
-
 
 logger = get_logger(__name__)
 
@@ -30,7 +29,7 @@ class PipelineAudit:
 
         self.run_id = str(uuid4())
         self.pipeline_name = pipeline_name
-        self.start_time = datetime.now(timezone.utc)
+        self.start_time = datetime.now(UTC)
         self.timer = perf_counter()
         self.status = "RUNNING"
         self.metrics = {}
@@ -53,7 +52,7 @@ class PipelineAudit:
             "run_id": self.run_id,
             "pipeline_name": self.pipeline_name,
             "start_time": self.start_time.isoformat(),
-            "end_time": datetime.now(timezone.utc).isoformat(),
+            "end_time": datetime.now(UTC).isoformat(),
             "duration_seconds": round(
                 perf_counter() - self.timer, 2
             ),

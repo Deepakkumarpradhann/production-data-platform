@@ -4,7 +4,6 @@ import pytest
 
 from src.gold.gold_publisher import publish_gold
 
-
 TABLES = ["dim_customers", "fact_orders"]
 
 

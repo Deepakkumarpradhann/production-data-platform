@@ -1,23 +1,17 @@
 from pyspark import StorageLevel
 
-from src.utils.spark_session import get_spark_session
-
-from src.gold.audit_reader import (
-    get_latest_successful_silver_run
-)
-
-from src.gold.silver_reader import read_silver
-
-from src.gold.gold_builder import (
-    REQUIRED_SILVER_TABLES,
-    EXPECTED_GOLD_TABLES,
-    build_gold_tables
-)
-
-from src.gold.gold_writer import write_gold
-from src.gold.gold_publisher import publish_gold
+from src.gold.audit_reader import get_latest_successful_silver_run
 from src.gold.gold_audit import GoldPipelineAudit
+from src.gold.gold_builder import (
+    EXPECTED_GOLD_TABLES,
+    REQUIRED_SILVER_TABLES,
+    build_gold_tables,
+)
+from src.gold.gold_publisher import publish_gold
+from src.gold.gold_writer import write_gold
+from src.gold.silver_reader import read_silver
 from src.gold.validation_engine import run_gold_validations
+from src.utils.spark_session import get_spark_session
 
 
 def main():
@@ -195,15 +189,12 @@ def main():
 
         print(f"\nGOLD PIPELINE ERROR: {error}")
 
-        if audit is not None:
+        if audit is not None and audit.report["status"] == "RUNNING":
+            audit_file = audit.finish(
+                "FAILED", error
+            )
 
-            if audit.report["status"] == "RUNNING":
-
-                audit_file = audit.finish(
-                    "FAILED", error
-                )
-
-                print(f"Failure audit: {audit_file}")
+            print(f"Failure audit: {audit_file}")
 
         raise
 

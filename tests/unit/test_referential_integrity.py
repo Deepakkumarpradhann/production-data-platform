@@ -1,8 +1,6 @@
 import pytest
 
-from src.silver.referential_integrity import (
-    validate_referential_integrity
-)
+from src.silver.referential_integrity import validate_referential_integrity
 
 
 def test_valid_foreign_keys(spark):

@@ -1,5 +1,5 @@
-from src.utils.spark_session import get_spark_session
 from src.gold.gold_reader import GoldReader
+from src.utils.spark_session import get_spark_session
 
 
 def main():

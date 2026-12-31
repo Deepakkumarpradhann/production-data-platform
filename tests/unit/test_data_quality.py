@@ -1,8 +1,4 @@
-from src.validation.data_quality import (
-    check_nulls,
-    check_duplicates,
-    check_primary_key
-)
+from src.validation.data_quality import check_duplicates, check_nulls, check_primary_key
 
 
 def test_null_check(spark):

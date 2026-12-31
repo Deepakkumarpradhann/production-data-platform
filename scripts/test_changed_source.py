@@ -1,8 +1,8 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from src.utils.file_hash import calculate_file_hash
 from src.metadata.ingestion_manifest import IngestionManifest
+from src.utils.file_hash import calculate_file_hash
 
 
 def main():

@@ -10,7 +10,7 @@ def build_daily_sales(
     """Build daily sales KPIs for delivered orders."""
 
     delivered_orders = fact_orders.filter(
-        F.col("is_delivered") == True
+        F.col("is_delivered")
     ).select("order_id")
 
     sales = fact_order_items.join(

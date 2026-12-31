@@ -1,13 +1,12 @@
 from pyspark.sql.types import (
-    StructType,
-    StructField,
-    StringType,
-    IntegerType,
-    DoubleType,
     DecimalType,
-    TimestampType
+    DoubleType,
+    IntegerType,
+    StringType,
+    StructField,
+    StructType,
+    TimestampType,
 )
-
 
 SCHEMA_REGISTRY = {
 

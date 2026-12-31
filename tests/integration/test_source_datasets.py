@@ -4,7 +4,6 @@ from src.ingestion.csv_reader import read_csv
 from src.ingestion.schema_registry import get_schema
 from src.utils.config_reader import load_config
 
-
 DATASETS = [
     "customers",
     "orders",

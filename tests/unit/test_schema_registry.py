@@ -1,17 +1,13 @@
 import pytest
-
 from pyspark.sql.types import (
-    StructType,
-    StringType,
     DecimalType,
+    IntegerType,
+    StringType,
+    StructType,
     TimestampType,
-    IntegerType
 )
 
-from src.ingestion.schema_registry import (
-    get_schema,
-    SCHEMA_REGISTRY
-)
+from src.ingestion.schema_registry import SCHEMA_REGISTRY, get_schema
 
 
 def test_total_registered_schemas():

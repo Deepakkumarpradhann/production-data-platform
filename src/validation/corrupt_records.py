@@ -1,13 +1,7 @@
-from typing import Tuple
 
 from pyspark.sql import DataFrame
 from pyspark.sql.functions import col
-from pyspark.sql.types import (
-    StructType,
-    StructField,
-    StringType
-)
-
+from pyspark.sql.types import StringType, StructField, StructType
 
 CORRUPT_COLUMN = "_corrupt_record"
 
@@ -21,19 +15,13 @@ def add_corrupt_record_field(
         return schema
 
     return StructType(
-        schema.fields + [
-            StructField(
-                CORRUPT_COLUMN,
-                StringType(),
-                True
-            )
-        ]
+        [*schema.fields, StructField(CORRUPT_COLUMN, StringType(), True)]
     )
 
 
 def split_corrupt_records(
     df: DataFrame
-) -> Tuple[DataFrame, DataFrame]:
+) -> tuple[DataFrame, DataFrame]:
     """Separate valid and malformed records."""
 
     if CORRUPT_COLUMN not in df.columns:

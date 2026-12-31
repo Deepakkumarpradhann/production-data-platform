@@ -3,7 +3,6 @@ from pyspark.sql import functions as F
 
 from src.utils.logger import get_logger
 
-
 logger = get_logger(__name__)
 
 
@@ -49,7 +48,7 @@ def validate_referential_integrity(
         *[
             F.col(parent).alias(foreign)
             for foreign, parent
-            in zip(foreign_keys, parent_keys)
+            in zip(foreign_keys, parent_keys, strict=False)
         ]
     )
 

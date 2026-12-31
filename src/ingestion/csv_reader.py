@@ -1,13 +1,10 @@
 from pathlib import Path
 
-from pyspark.sql import SparkSession, DataFrame
+from pyspark.sql import DataFrame, SparkSession
 
-from src.utils.logger import get_logger
 from src.ingestion.schema_registry import get_schema
-from src.validation.corrupt_records import (
-    add_corrupt_record_field,
-    CORRUPT_COLUMN
-)
+from src.utils.logger import get_logger
+from src.validation.corrupt_records import CORRUPT_COLUMN, add_corrupt_record_field
 
 logger = get_logger(__name__)
 

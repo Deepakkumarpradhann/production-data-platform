@@ -1,8 +1,7 @@
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -13,13 +12,13 @@ MANIFEST_PATH = (
 
 def parse_timestamp(value: str) -> datetime:
     timestamp = datetime.fromisoformat(
-        value.replace("Z", "+00:00")
+        value
     )
 
     if timestamp.tzinfo is None:
         raise ValueError("Timestamp must include timezone")
 
-    return timestamp.astimezone(timezone.utc)
+    return timestamp.astimezone(UTC)
 
 
 def main():

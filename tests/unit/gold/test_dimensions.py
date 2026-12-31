@@ -1,9 +1,9 @@
 from datetime import datetime
 
 from src.gold.dimensions.dim_customers import build_dim_customers
+from src.gold.dimensions.dim_date import build_dim_date
 from src.gold.dimensions.dim_products import build_dim_products
 from src.gold.dimensions.dim_sellers import build_dim_sellers
-from src.gold.dimensions.dim_date import build_dim_date
 
 
 def test_dim_customers(spark):

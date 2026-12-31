@@ -1,8 +1,6 @@
 import pytest
 
-from src.silver.relationship_processor import (
-    process_relationships
-)
+from src.silver.relationship_processor import process_relationships
 
 
 def test_valid_foreign_keys(spark):
@@ -27,7 +25,7 @@ def test_valid_foreign_keys(spark):
         ]
     }
 
-    valid, quarantine, metrics = process_relationships(
+    valid, _quarantine, metrics = process_relationships(
         orders,
         "orders",
         config,
@@ -153,7 +151,7 @@ def test_multiple_foreign_keys(spark):
         ]
     }
 
-    valid, quarantine, metrics = process_relationships(
+    valid, _quarantine, metrics = process_relationships(
         items,
         "order_items",
         config,

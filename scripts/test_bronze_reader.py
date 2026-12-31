@@ -1,7 +1,7 @@
 from pyspark.sql import functions as F
 
-from src.utils.spark_session import get_spark_session
 from src.silver.bronze_reader import read_bronze
+from src.utils.spark_session import get_spark_session
 
 
 def main():

@@ -1,15 +1,14 @@
 import json
-
 from pathlib import Path
+
 from pyspark.sql import functions as F
 
-from src.utils.spark_session import get_spark_session
-from src.utils.config_reader import load_config
-from src.utils.logger import get_logger
-from src.utils.file_hash import calculate_file_hash
 from src.ingestion.csv_reader import read_csv
 from src.metadata.ingestion_manifest import IngestionManifest
-
+from src.utils.config_reader import load_config
+from src.utils.file_hash import calculate_file_hash
+from src.utils.logger import get_logger
+from src.utils.spark_session import get_spark_session
 
 logger = get_logger(__name__)
 
@@ -60,7 +59,7 @@ def main():
                     f"Expected one source file: {dataset}"
                 )
 
-            from urllib.parse import urlparse, unquote
+            from urllib.parse import unquote, urlparse
 
             source_path = unquote(
                 urlparse(source_files[0]).path

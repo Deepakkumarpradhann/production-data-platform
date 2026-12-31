@@ -1,9 +1,6 @@
 from src.ingestion.csv_reader import read_csv
 from src.utils.config_reader import load_config
-from src.validation.corrupt_records import (
-    split_corrupt_records,
-    CORRUPT_COLUMN
-)
+from src.validation.corrupt_records import CORRUPT_COLUMN, split_corrupt_records
 
 
 def test_corrupt_record_capture(spark, tmp_path):

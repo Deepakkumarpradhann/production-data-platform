@@ -1,4 +1,5 @@
 import json
+
 import pytest
 
 from src.silver.bronze_reader import read_bronze

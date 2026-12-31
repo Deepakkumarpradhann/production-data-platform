@@ -3,11 +3,10 @@ import json
 import logging
 from pathlib import Path
 
-from src.utils.spark_session import get_spark_session
-from src.utils.config_reader import load_config
 from src.ingestion.csv_reader import read_csv
+from src.utils.config_reader import load_config
+from src.utils.spark_session import get_spark_session
 from src.validation.data_profiler import profile_dataset
-
 
 logging.basicConfig(
     level=logging.INFO,

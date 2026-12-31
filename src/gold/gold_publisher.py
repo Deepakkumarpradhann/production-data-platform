@@ -1,12 +1,11 @@
+import fcntl
 import json
 import os
 import re
-import fcntl
-
+from collections.abc import Sequence
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 from uuid import uuid4
-from typing import Sequence
 
 
 def publish_gold(
@@ -83,7 +82,7 @@ def publish_gold(
             "silver_run_id": silver_run_id,
             "status": "SUCCESS",
             "published_at": datetime.now(
-                timezone.utc
+                UTC
             ).isoformat(),
             "total_tables": len(expected_tables),
             "version_path": str(version_path),

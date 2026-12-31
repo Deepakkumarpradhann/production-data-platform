@@ -1,14 +1,7 @@
 import pytest
 
-from src.validation.corrupt_records import (
-    CORRUPT_COLUMN,
-    split_corrupt_records
-)
-
-from src.validation.quarantine import (
-    add_quarantine_metadata,
-    write_quarantine
-)
+from src.validation.corrupt_records import CORRUPT_COLUMN, split_corrupt_records
+from src.validation.quarantine import add_quarantine_metadata, write_quarantine
 
 
 def test_split_corrupt_records(spark):
@@ -96,7 +89,7 @@ def test_quarantine_retry(spark, tmp_path):
         ["id", CORRUPT_COLUMN]
     )
 
-    for attempt in range(2):
+    for _attempt in range(2):
 
         output_path = write_quarantine(
             df,
