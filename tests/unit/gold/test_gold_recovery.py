@@ -74,7 +74,7 @@ class TestGoldRecovery(unittest.TestCase):
             "new",
         )
 
-    def test_replace_failure_leaves_unpublished_version(self):
+    def test_replace_failure_rolls_back_and_allows_retry(self):
 
         with patch(
             "src.gold.gold_publisher.os.replace",
@@ -86,14 +86,33 @@ class TestGoldRecovery(unittest.TestCase):
 
         self.check_previous()
 
-        self.assertTrue(
-            (self.root / "versions/new/orders/marker").is_file()
+        staged_marker = (
+            self.root / "_staging/new/orders/marker"
         )
 
-        with self.assertRaisesRegex(
-            FileExistsError,
-            "Gold version already exists",
-        ):
-            self.publish("new")
+        self.assertTrue(staged_marker.is_file())
+        self.assertEqual(staged_marker.read_text(), "new")
 
-        self.check_previous()
+        self.assertFalse(
+            (self.root / "versions/new").exists()
+        )
+
+        self.publish("new")
+
+        self.assertEqual(
+            json.loads(self.manifest.read_bytes())["run_id"],
+            "new",
+        )
+
+        self.assertEqual(
+            (self.root / "versions/new/orders/marker").read_text(),
+            "new",
+        )
+
+        self.assertFalse(
+            (self.root / "_staging/new").exists()
+        )
+
+        self.assertFalse(
+            list(self.root.glob(".manifest_*.tmp"))
+        )

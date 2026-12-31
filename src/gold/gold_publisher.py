@@ -109,10 +109,21 @@ def publish_gold(
 
             os.rename(staging_path, version_path)
 
-            os.replace(
-                temp_manifest,
-                manifest_path
-            )
+            try:
+                os.replace(temp_manifest, manifest_path)
+
+            except OSError:
+
+                try:
+                    version_path.rename(staging_path)
+
+                except OSError as rollback_error:
+                    raise RuntimeError(
+                        f"Gold rollback failed for {run_id}: "
+                        f"inspect {version_path} and {staging_path}"
+                    ) from rollback_error
+
+                raise
 
         finally:
             temp_manifest.unlink(missing_ok=True)
