@@ -69,3 +69,34 @@ jobs:
 
       - name: Run unit tests
         run: python -m pytest tests/unit/ -v --tb=short
+
+  airflow-dag-tests:
+    name: Airflow DAG Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      AIRFLOW_HOME: ${{ github.workspace }}/.airflow-ci
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Install Apache Airflow
+        run: |
+          python -m pip install "apache-airflow==3.0.6" "apache-airflow-providers-standard" --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-3.0.6/constraints-3.12.txt"
+
+      - name: Verify dependencies
+        run: |
+          airflow version
+          python -m pip check
+
+      - name: Run Airflow DAG tests
+        run: |
+          python -m unittest discover -s tests/airflow -p "test_*.py" -v
