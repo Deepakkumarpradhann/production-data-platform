@@ -1,14 +1,14 @@
 from decimal import Decimal
 
-from src.gold.gold_writer import write_gold
+from src.gold.data_quality import (
+    validate_financial_reconciliation,
+    validate_foreign_key,
+    validate_primary_key,
+)
+from src.gold.gold_fingerprint import generate_fingerprint
 from src.gold.gold_publisher import publish_gold
 from src.gold.gold_reader import GoldReader
-from src.gold.gold_fingerprint import generate_fingerprint
-from src.gold.data_quality import (
-    validate_primary_key,
-    validate_foreign_key,
-    validate_financial_reconciliation
-)
+from src.gold.gold_writer import write_gold
 
 
 def test_gold_pipeline_end_to_end(spark, tmp_path):

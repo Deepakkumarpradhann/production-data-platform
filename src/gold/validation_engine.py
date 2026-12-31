@@ -1,17 +1,16 @@
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 from time import perf_counter
 
 import yaml
-
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
 from src.gold.data_quality import (
-    validate_primary_key,
-    validate_foreign_key,
     validate_business_rules,
-    validate_financial_reconciliation
+    validate_financial_reconciliation,
+    validate_foreign_key,
+    validate_primary_key,
 )
 
 
@@ -99,7 +98,7 @@ def run_gold_validations(
 
     delivered_orders = (
         gold_tables["fact_orders"]
-        .filter(F.col("is_delivered") == True)
+        .filter(F.col("is_delivered"))
         .select("order_id")
     )
 
@@ -171,7 +170,7 @@ def run_gold_validations(
     report = {
         "validation_type": "GOLD_DATA_QUALITY",
         "validated_at": datetime.now(
-            timezone.utc
+            UTC
         ).isoformat(),
         "total_tables": len(expected_tables),
         "total_checks": total_checks,

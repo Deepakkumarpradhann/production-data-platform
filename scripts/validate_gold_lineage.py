@@ -1,6 +1,6 @@
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from src.gold.audit_reader import get_latest_successful_silver_run
@@ -12,13 +12,13 @@ MANIFEST_PATH = PROJECT_ROOT / "data/gold/current_manifest.json"
 
 def parse_timestamp(value):
     timestamp = datetime.fromisoformat(
-        value.replace("Z", "+00:00")
+        value
     )
 
     if timestamp.tzinfo is None:
         raise ValueError("Timezone is required")
 
-    return timestamp.astimezone(timezone.utc)
+    return timestamp.astimezone(UTC)
 
 
 def read_json(path):
@@ -127,7 +127,7 @@ def main():
     )
 
     require(
-        gold_end <= datetime.now(timezone.utc),
+        gold_end <= datetime.now(UTC),
         "Gold execution timestamps are valid",
     )
 

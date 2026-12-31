@@ -1,12 +1,11 @@
 import json
 
+from src.audit.pipeline_audit import PipelineAudit
 from src.ingestion.csv_reader import read_csv
 from src.utils.config_reader import load_config
-from src.validation.data_quality import check_primary_key
-from src.utils.spark_session import get_spark_session
 from src.utils.logger import get_logger
-from src.audit.pipeline_audit import PipelineAudit
-
+from src.utils.spark_session import get_spark_session
+from src.validation.data_quality import check_primary_key
 
 logger = get_logger(__name__)
 

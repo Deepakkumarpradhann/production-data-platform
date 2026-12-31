@@ -3,10 +3,10 @@ from decimal import Decimal
 
 import pytest
 
-from src.gold.facts.fact_orders import build_fact_orders
-from src.gold.facts.fact_order_items import build_fact_order_items
-from src.gold.facts.fact_payments import build_fact_payments
 from src.gold.dimensions.dim_date import build_dim_date
+from src.gold.facts.fact_order_items import build_fact_order_items
+from src.gold.facts.fact_orders import build_fact_orders
+from src.gold.facts.fact_payments import build_fact_payments
 
 
 @pytest.fixture

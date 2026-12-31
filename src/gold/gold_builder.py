@@ -1,19 +1,16 @@
 from pyspark.sql import DataFrame
 
-from src.gold.dimensions.dim_customers import build_dim_customers
-from src.gold.dimensions.dim_products import build_dim_products
-from src.gold.dimensions.dim_sellers import build_dim_sellers
-from src.gold.dimensions.dim_date import build_dim_date
-
-from src.gold.facts.fact_orders import build_fact_orders
-from src.gold.facts.fact_order_items import build_fact_order_items
-from src.gold.facts.fact_payments import build_fact_payments
-
+from src.gold.aggregations.category_performance import build_category_performance
 from src.gold.aggregations.daily_sales import build_daily_sales
 from src.gold.aggregations.monthly_sales import build_monthly_sales
-from src.gold.aggregations.category_performance import build_category_performance
 from src.gold.aggregations.seller_performance import build_seller_performance
-
+from src.gold.dimensions.dim_customers import build_dim_customers
+from src.gold.dimensions.dim_date import build_dim_date
+from src.gold.dimensions.dim_products import build_dim_products
+from src.gold.dimensions.dim_sellers import build_dim_sellers
+from src.gold.facts.fact_order_items import build_fact_order_items
+from src.gold.facts.fact_orders import build_fact_orders
+from src.gold.facts.fact_payments import build_fact_payments
 
 REQUIRED_SILVER_TABLES = (
     "customers",

@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+from pyspark.errors import AnalysisException
 
 from src.gold.gold_writer import write_gold
 
@@ -126,7 +127,7 @@ def test_gold_writer_overwrite_protection(
 
     modified = sample_data.limit(1)
 
-    with pytest.raises(Exception):
+    with pytest.raises(AnalysisException, match="PATH_ALREADY_EXISTS"):
 
         write_gold(
             modified,

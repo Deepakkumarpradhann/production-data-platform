@@ -1,9 +1,8 @@
 import json
 import os
 import re
-
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 from time import perf_counter
 from uuid import uuid4
 
@@ -26,7 +25,7 @@ class GoldPipelineAudit:
             "silver_run_id": silver_run_id,
             "status": "RUNNING",
             "started_at": datetime.now(
-                timezone.utc
+                UTC
             ).isoformat(),
             "completed_at": None,
             "duration_seconds": None,
@@ -113,7 +112,7 @@ class GoldPipelineAudit:
         self.report["status"] = status
 
         self.report["completed_at"] = datetime.now(
-            timezone.utc
+            UTC
         ).isoformat()
 
         self.report["duration_seconds"] = round(

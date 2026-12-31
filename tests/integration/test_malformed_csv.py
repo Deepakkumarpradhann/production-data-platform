@@ -1,19 +1,11 @@
-from pyspark.sql.types import (
-    StructType,
-    StructField,
-    IntegerType
-)
+from pyspark.sql.types import IntegerType, StructField, StructType
 
 from src.validation.corrupt_records import (
     CORRUPT_COLUMN,
     add_corrupt_record_field,
-    split_corrupt_records
+    split_corrupt_records,
 )
-
-from src.validation.quarantine import (
-    add_quarantine_metadata,
-    write_quarantine
-)
+from src.validation.quarantine import add_quarantine_metadata, write_quarantine
 
 
 def test_malformed_csv_quarantine(spark, tmp_path):

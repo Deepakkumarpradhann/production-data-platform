@@ -2,9 +2,9 @@ from decimal import Decimal
 
 import pytest
 
+from src.gold.aggregations.category_performance import build_category_performance
 from src.gold.aggregations.daily_sales import build_daily_sales
 from src.gold.aggregations.monthly_sales import build_monthly_sales
-from src.gold.aggregations.category_performance import build_category_performance
 from src.gold.aggregations.seller_performance import build_seller_performance
 
 
@@ -204,7 +204,7 @@ def test_category_sales_contribution(aggregation_inputs):
         for row in result.collect()
     )
 
-    assert abs(total - Decimal("100")) <= Decimal("0.001")
+    assert abs(total - Decimal(100)) <= Decimal("0.001")
 
 
 def test_seller_ranking(aggregation_inputs):

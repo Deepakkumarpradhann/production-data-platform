@@ -1,11 +1,11 @@
 import pytest
 
 from src.silver.data_cleaning import (
-    trim_string_columns,
+    clean_strings,
     replace_empty_strings,
-    standardize_case,
     split_missing_required,
-    clean_strings
+    standardize_case,
+    trim_string_columns,
 )
 
 

@@ -1,6 +1,6 @@
+from collections.abc import Sequence
 from functools import reduce
 from operator import or_
-from typing import Sequence
 
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F

@@ -1,4 +1,3 @@
-import pytest
 
 from src.silver.dataset_processor import process_dataset
 
@@ -10,7 +9,7 @@ def test_successful_processing(spark):
         ["id", "name"]
     )
 
-    valid, quarantine, metrics = process_dataset(
+    valid, _quarantine, metrics = process_dataset(
         df,
         "customers",
         {"primary_keys": ["id"]},
@@ -33,7 +32,7 @@ def test_duplicate_records(spark):
         ["id", "name"]
     )
 
-    valid, quarantine, metrics = process_dataset(
+    valid, _quarantine, metrics = process_dataset(
         df,
         "customers",
         {"primary_keys": ["id"]},
@@ -51,7 +50,7 @@ def test_missing_required_values(spark):
         "id INT, name STRING"
     )
 
-    valid, quarantine, metrics = process_dataset(
+    valid, _quarantine, metrics = process_dataset(
         df,
         "customers",
         {"primary_keys": ["id"]},
@@ -70,7 +69,7 @@ def test_business_rule_failure(spark):
         ["id", "price"]
     )
 
-    valid, quarantine, metrics = process_dataset(
+    valid, _quarantine, metrics = process_dataset(
         df,
         "order_items",
         {"primary_keys": ["id"]},
@@ -92,7 +91,7 @@ def test_corrupt_records(spark):
         "id INT, _corrupt_record STRING"
     )
 
-    valid, quarantine, metrics = process_dataset(
+    valid, _quarantine, metrics = process_dataset(
         df,
         "customers",
         {"primary_keys": ["id"]},
@@ -110,7 +109,7 @@ def test_case_standardization(spark):
         ["id", "city", "state"]
     )
 
-    valid, quarantine, metrics = process_dataset(
+    valid, _quarantine, _metrics = process_dataset(
         df,
         "customers",
         {"primary_keys": ["id"]},
@@ -133,7 +132,7 @@ def test_without_primary_keys(spark):
         ["id", "name"]
     )
 
-    valid, quarantine, metrics = process_dataset(
+    valid, _quarantine, metrics = process_dataset(
         df,
         "geolocation",
         {"primary_keys": []},
@@ -157,7 +156,7 @@ def test_record_reconciliation(spark):
         "id INT, price INT"
     )
 
-    valid, quarantine, metrics = process_dataset(
+    _valid, _quarantine, metrics = process_dataset(
         df,
         "order_items",
         {"primary_keys": ["id"]},

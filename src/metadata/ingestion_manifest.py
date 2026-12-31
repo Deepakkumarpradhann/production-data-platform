@@ -1,12 +1,10 @@
 import json
 import os
-
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 from tempfile import NamedTemporaryFile
 
 from src.utils.logger import get_logger
-
 
 logger = get_logger(__name__)
 
@@ -106,7 +104,7 @@ class IngestionManifest:
             "source_records": source_records,
             "output_path": output_path,
             "processed_at": datetime.now(
-                timezone.utc
+                UTC
             ).isoformat(),
             "status": "SUCCESS"
         }

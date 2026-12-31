@@ -1,12 +1,11 @@
 from decimal import Decimal
 
 from src.gold.data_quality import (
-    validate_primary_key,
-    validate_foreign_key,
     validate_business_rules,
-    validate_financial_reconciliation
+    validate_financial_reconciliation,
+    validate_foreign_key,
+    validate_primary_key,
 )
-
 
 # PRIMARY KEY TESTS
 

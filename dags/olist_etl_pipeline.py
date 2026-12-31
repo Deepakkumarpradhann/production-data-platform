@@ -1,13 +1,11 @@
+import shlex
 from datetime import timedelta
 from pathlib import Path
-import shlex
 
 import pendulum
-
-from airflow.sdk import DAG
 from airflow.providers.standard.operators.bash import BashOperator
 from airflow.providers.standard.operators.empty import EmptyOperator
-
+from airflow.sdk import DAG
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 

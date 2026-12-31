@@ -1,14 +1,9 @@
-from typing import List, Tuple
 
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 from pyspark.sql.types import StringType
 
 from src.utils.logger import get_logger
-from src.validation.corrupt_records import (
-    split_corrupt_records
-)
-
 
 logger = get_logger(__name__)
 
@@ -50,7 +45,7 @@ def replace_empty_strings(df: DataFrame) -> DataFrame:
 
 def standardize_case(
     df: DataFrame,
-    columns: List[str],
+    columns: list[str],
     case: str = "lower"
 ) -> DataFrame:
 
@@ -93,8 +88,8 @@ def standardize_case(
 
 def split_missing_required(
     df: DataFrame,
-    required_columns: List[str]
-) -> Tuple[DataFrame, DataFrame]:
+    required_columns: list[str]
+) -> tuple[DataFrame, DataFrame]:
 
     missing_columns = set(
         required_columns

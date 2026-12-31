@@ -1,12 +1,9 @@
 from pathlib import Path
 
-from src.utils.spark_session import get_spark_session
-from src.utils.config_reader import load_config
-
 from src.silver.business_rules import validate_business_rules
-from src.silver.referential_integrity import (
-    validate_referential_integrity
-)
+from src.silver.referential_integrity import validate_referential_integrity
+from src.utils.config_reader import load_config
+from src.utils.spark_session import get_spark_session
 
 
 def main():

@@ -1,13 +1,8 @@
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
 
-from src.utils.logger import get_logger
-from src.validation.corrupt_records import (
-    CORRUPT_COLUMN,
-    split_corrupt_records
-)
 from src.bronze.batch_writer import get_batch_path
-
+from src.utils.logger import get_logger
 
 logger = get_logger(__name__)
 

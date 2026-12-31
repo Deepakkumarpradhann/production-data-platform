@@ -1,10 +1,7 @@
 from pyspark.sql import DataFrame
 
+from src.silver.referential_integrity import validate_referential_integrity
 from src.utils.logger import get_logger
-from src.silver.referential_integrity import (
-    validate_referential_integrity
-)
-
 
 logger = get_logger(__name__)
 

@@ -1,12 +1,11 @@
 import argparse
 import json
-
+from datetime import UTC, datetime
 from pathlib import Path
-from datetime import datetime, timezone
 
-from src.utils.spark_session import get_spark_session
-from src.gold.gold_reader import GoldReader
 from src.gold.gold_fingerprint import generate_fingerprint
+from src.gold.gold_reader import GoldReader
+from src.utils.spark_session import get_spark_session
 
 
 def main():
@@ -32,7 +31,7 @@ def main():
             "run_id": reader.run_id,
             "silver_run_id": reader.silver_run_id,
             "captured_at": datetime.now(
-                timezone.utc
+                UTC
             ).isoformat(),
             "total_tables": len(reader.list_tables()),
             "tables": {}

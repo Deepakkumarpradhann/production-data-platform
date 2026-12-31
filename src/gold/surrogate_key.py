@@ -1,4 +1,3 @@
-from typing import List
 
 from pyspark.sql import DataFrame
 from pyspark.sql import functions as F
@@ -6,7 +5,7 @@ from pyspark.sql import functions as F
 
 def generate_surrogate_key(
     df: DataFrame,
-    business_keys: List[str],
+    business_keys: list[str],
     target_column: str,
 ) -> DataFrame:
     """Generate a deterministic SHA-256 surrogate key."""

@@ -1,8 +1,7 @@
 import json
-
 from pathlib import Path
 
-from pyspark.sql import SparkSession, DataFrame
+from pyspark.sql import DataFrame, SparkSession
 
 
 class GoldReader:
